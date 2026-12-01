@@ -1,11 +1,16 @@
 #pragma once
 
+#include <cstdlib>
 #include <filesystem>
+#include <stdexcept>
 
 namespace fs = std::filesystem;
 
-inline const fs::path DATA_DIR = "/usr/words";
-
 inline fs::path get_data_dir() {
-    return DATA_DIR;
+    const char* home = std::getenv("HOME");
+    if (home == nullptr || *home == '\0') {
+        throw std::runtime_error("HOME environment variable is not set");
+    }
+
+    return fs::path(home) / ".local" / "words";
 }

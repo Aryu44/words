@@ -34,10 +34,11 @@ inline std::string get_current_datetime() {
 }
 
 inline void create_words(const std::string& grade) {
-    fs::create_directories(DATA_DIR);
+    fs::path data_dir = get_data_dir();
+    fs::create_directories(data_dir);
     std::string creatingDate = get_current_datetime();
 
-    fs::path file_url = DATA_DIR / (grade + ".json");
+    fs::path file_url = data_dir / (grade + ".json");
     WordData data;
 
     if (grade == "1q") {
@@ -74,7 +75,7 @@ inline void create_words(const std::string& grade) {
 }
 
 inline void add_words(const std::string& grade, const std::string& new_word, const std::string& new_meaning) {
-    fs::path file_url = DATA_DIR / (grade + ".json");
+    fs::path file_url = get_data_dir() / (grade + ".json");
     std::ifstream in_f(file_url);
     json data;
     in_f >> data;
@@ -90,7 +91,7 @@ inline void add_words(const std::string& grade, const std::string& new_word, con
 }
 
 inline void add_command(const std::string& grade) {
-    fs::path file_url = DATA_DIR / (grade + ".json");
+    fs::path file_url = get_data_dir() / (grade + ".json");
     if (!fs::exists(file_url)) {
         create_words(grade);
     } else {
