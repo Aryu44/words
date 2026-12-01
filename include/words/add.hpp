@@ -10,25 +10,14 @@
 #include <string>
 #include <unordered_map>
 #include "nlohmann/json.hpp"
+#include "grades/grade_1.hpp"
+#include "grades/grade_2.hpp"
+#include "grades/grade_pre1.hpp"
+#include "grades/grade_pre2.hpp"
+#include "paths.hpp"
+#include "word_data.hpp"
 
-#ifndef WORD_DATA_DEFINED
-#define WORD_DATA_DEFINED
-struct WordData {
-    std::string creatingDate;
-    std::string updatingDate;
-    std::unordered_map<std::string, std::string> words;
-};
-#endif
-
-WordData grade_1();
-WordData grade_pre1();
-WordData grade_2();
-WordData grade_pre2();
-
-namespace fs = std::filesystem;
 using json = nlohmann::json;
-
-inline const fs::path DATA_DIR = "/usr/words";
 
 inline std::string get_current_datetime() {
     auto now = std::chrono::system_clock::now();

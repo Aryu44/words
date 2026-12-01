@@ -6,12 +6,7 @@
 #include <sstream>
 #include <string>
 #include <unordered_map>
-
-struct WordData {
-    std::string creatingDate;
-    std::string updatingDate;
-    std::unordered_map<std::string, std::string> words;
-};
+#include "../word_data.hpp"
 
 inline WordData grade_1() {
     auto now = std::chrono::system_clock::now();
